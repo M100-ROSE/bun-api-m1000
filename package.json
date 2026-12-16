@@ -1,0 +1,10 @@
+{
+  "name": "bun-api-m1000",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bun run server.ts",
+    "test": "bun test"
+  }
+}
