@@ -42,7 +42,11 @@ Bun.serve({
     const metodo = req.method.toUpperCase();
     const itemMatch = /^\/itens\/(\d+)$/.exec(rota);
     const rotaConhecida =
-      rota === "/saude" || rota === "/resumo" || rota === "/itens" || itemMatch !== null;
+      rota === "/saude" ||
+      rota === "/resumo" ||
+      rota === "/alertas" ||
+      rota === "/itens" ||
+      itemMatch !== null;
 
     try {
       if (rota === "/saude") {
@@ -53,6 +57,11 @@ Bun.serve({
       if (rota === "/resumo") {
         if (metodo !== "GET") throw new ErroRegra("Metodo nao permitido", 405);
         return json(loja.resumir());
+      }
+
+      if (rota === "/alertas") {
+        if (metodo !== "GET") throw new ErroRegra("Metodo nao permitido", 405);
+        return json(loja.listarAlertas(url.searchParams.get("limite") ?? undefined));
       }
 
       if (rota === "/itens") {
